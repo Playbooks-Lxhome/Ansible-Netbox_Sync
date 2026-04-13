@@ -1,0 +1,11 @@
+---
+- name: Updating the netbox to sync with proxmox
+  hosts: server
+  gather_facts: true
+  roles:
+    - role: lxhome.system.python_venv
+      vars:
+        ansible_python_interpreter: /usr/bin/python3
+    - role: lxhome.system.netboxsync
+      vars:
+        ansible_python_interpreter: "{{ tmp_venv_path }}/bin/python"
